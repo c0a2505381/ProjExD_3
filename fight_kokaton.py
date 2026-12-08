@@ -115,11 +115,13 @@ class Bomb:
     爆弾に関するクラス
     """
     def __init__(self, color: tuple[int, int, int], rad: int):
+
         """
         引数に基づき爆弾円Surfaceを生成する
         引数1 color：爆弾円の色タプル
         引数2 rad：爆弾円の半径
         """
+
         self.img = pg.Surface((2*rad, 2*rad))
         pg.draw.circle(self.img, color, (rad, rad), rad)
         self.img.set_colorkey((0, 0, 0))
@@ -132,6 +134,7 @@ class Bomb:
         爆弾を速度ベクトルself.vx, self.vyに基づき移動させる
         引数 screen：画面Surface
         """
+
         yoko, tate = check_bound(self.rct)
         if not yoko:
             self.vx *= -1
@@ -145,6 +148,7 @@ class Score:
     """
     打ち落とした爆弾の数を表示するスコアクラス
     """
+
     def __init__(self):
         """
         スコア表示用のフォントと初期スコアを設定する
@@ -161,6 +165,7 @@ class Score:
         現在のスコアを画面に描画する
         引数 screen：画面Surface
         """
+
         self.img = self.fonto.render(f"Score: {self.score}", 0, self.color)
         screen.blit(self.img, self.rct)
 
@@ -169,11 +174,13 @@ class Explosion:
     """
     爆弾打ち落とし時の爆発エフェクトに関するクラス
     """
+
     def __init__(self, bomb: "Bomb"):
         """
         爆発画像Surfaceリストを生成し，初期位置と表示時間を設定する
         引数 bomb：爆発する爆弾（Bombインスタンス）
         """
+        
         img = pg.image.load("fig/explosion.gif")
         self.imgs = [img, pg.transform.flip(img, True, True)]
         self.rct = img.get_rect()
